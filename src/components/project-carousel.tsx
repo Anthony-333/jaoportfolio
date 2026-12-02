@@ -2,23 +2,39 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Code2, Smartphone } from "lucide-react";
-import { companies, featuredProjects, FOUNDED } from "@/lib/data";
+import { companies, type FeaturedProject } from "@/lib/data";
 import { ProjectGallery } from "./project-gallery";
 
 const ALL = "All";
-const filters = [ALL, FOUNDED, ...companies.map((c) => c.name)];
 // How long one wheel step owns the gesture, so a single notch/flick moves exactly one card.
 const WHEEL_LOCK_MS = 550;
 
-export function ProjectCarousel({ cardClass }: { cardClass: string }) {
+// Company chips follow the order of `projects`, so the company listed first gets the first chip.
+// Companies with no projects come last (shown disabled).
+function companyFilters(projects: FeaturedProject[]) {
+  const names = [...new Set(projects.map((p) => p.company as string))];
+  for (const c of companies) if (!names.includes(c.name)) names.push(c.name);
+  return [ALL, ...names];
+}
+
+export function ProjectCarousel({
+  cardClass,
+  projects,
+  label,
+  showFilters = false,
+}: {
+  cardClass: string;
+  projects: FeaturedProject[];
+  label: string;
+  showFilters?: boolean;
+}) {
+  const filters = showFilters ? companyFilters(projects) : [];
   const [filter, setFilter] = useState(ALL);
   const [active, setActive] = useState(0);
   const trackRef = useRef<HTMLUListElement>(null);
 
-  const visible = featuredProjects
-    .map((p, i) => ({ ...p, number: i + 1 }))
-    .filter((p) => filter === ALL || p.company === filter);
-  const count = (name: string) => (name === ALL ? featuredProjects.length : featuredProjects.filter((p) => p.company === name).length);
+  const visible = projects.map((p, i) => ({ ...p, number: i + 1 })).filter((p) => filter === ALL || p.company === filter);
+  const count = (name: string) => (name === ALL ? projects.length : projects.filter((p) => p.company === name).length);
 
   function goTo(index: number, smooth = true) {
     const track = trackRef.current;
@@ -87,33 +103,35 @@ export function ProjectCarousel({ cardClass }: { cardClass: string }) {
 
   return (
     <div>
-      <div role="group" aria-label="Filter projects by company" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 no-scrollbar">
-        {filters.map((name) => {
-          const n = count(name);
-          const isActive = filter === name;
-          return (
-            <button
-              key={name}
-              type="button"
-              onClick={() => selectFilter(name)}
-              disabled={n === 0}
-              aria-pressed={isActive}
-              className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm transition disabled:cursor-not-allowed disabled:opacity-40 ${
-                isActive ? "border-accent bg-accent font-medium text-neutral-900" : "border-line bg-surface hover:border-fg"
-              }`}
-            >
-              {name}
-              <span className={`text-xs tabular-nums ${isActive ? "text-neutral-900/60" : "text-muted"}`}>{n}</span>
-            </button>
-          );
-        })}
-      </div>
+      {filters.length > 0 && (
+        <div role="group" aria-label="Filter projects by company" className="-mx-4 mb-8 flex gap-2 overflow-x-auto px-4 pb-2 no-scrollbar">
+          {filters.map((name) => {
+            const n = count(name);
+            const isActive = filter === name;
+            return (
+              <button
+                key={name}
+                type="button"
+                onClick={() => selectFilter(name)}
+                disabled={n === 0}
+                aria-pressed={isActive}
+                className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm transition disabled:cursor-not-allowed disabled:opacity-40 ${
+                  isActive ? "border-accent bg-accent font-medium text-neutral-900" : "border-line bg-surface hover:border-fg"
+                }`}
+              >
+                {name}
+                <span className={`text-xs tabular-nums ${isActive ? "text-neutral-900/60" : "text-muted"}`}>{n}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       <ul
         ref={trackRef}
         onScroll={onScroll}
-        aria-label="Projects"
-        className="relative mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain no-scrollbar"
+        aria-label={label}
+        className="relative flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain no-scrollbar"
       >
         {visible.map((p, i) => (
           <li

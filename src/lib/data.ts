@@ -128,15 +128,15 @@ export const projects = [
   { title: "3D Train Animation", tag: "Vactrans", hue: "from-neutral-600 to-black" },
 ];
 
-// Projects I started myself rather than built for an employer — shown as their own filter.
-export const FOUNDED = "Founded Projects";
+// Projects I started myself rather than built for an employer — shown in their own carousel.
+export const PERSONAL = "Personal Projects";
 
-type FeaturedProject = {
+export type FeaturedProject = {
   title: string;
   year: string;
   role: string;
-  // Must match a name in `companies` (or FOUNDED) — used by the project filter.
-  company: (typeof companies)[number]["name"] | typeof FOUNDED;
+  // Must match a name in `companies` (or PERSONAL) — used to split and filter the carousels.
+  company: (typeof companies)[number]["name"] | typeof PERSONAL;
   description: string;
   highlights: string[];
   stack: string[];
@@ -148,10 +148,26 @@ type FeaturedProject = {
 // Drop preview images in /public/projects and list them under `images` (first one is the cover).
 export const featuredProjects: FeaturedProject[] = [
   {
+    title: "888casino",
+    year: "2023–25",
+    role: "Webmaster / Web Developer (AEM Sites)",
+    company: "WHG Philippines",
+    description:
+      "Helped migrate 888's flagship websites, including 888casino, from a legacy CMS to Adobe Experience Manager Sites, building the reusable components and templates the new sites run on.",
+    highlights: [
+      "Components, editable templates, Sling Models and ClientLibs",
+      "Improved homepage LCP and page load times",
+      "React.js promotional page for higher engagement",
+    ],
+    stack: ["AEM Sites", "Sling Models", "ClientLibs", "React.js", "Jira"],
+    images: ["/projects/888-home.jpg", "/projects/888-jackpot.jpg", "/projects/888-live.jpg"],
+    links: { live: "https://www.888casino.com/" },
+  },
+  {
     title: "Payspace POS",
     year: "2026",
     role: "Founder & Developer",
-    company: FOUNDED,
+    company: PERSONAL,
     description:
       "A browser-based point of sale for coffee shops, bakeries, milk tea stands and sari-sari stores in the Philippines. Recipe costing shows the real profit on every item, not just the sales total.",
     highlights: [
@@ -167,7 +183,7 @@ export const featuredProjects: FeaturedProject[] = [
     title: "Pengu",
     year: "2026",
     role: "Founder & Developer",
-    company: FOUNDED,
+    company: PERSONAL,
     description:
       "A co-parenting app for iOS, built with React Native and Expo. Each child gets a shared \"nest\" where separated parents keep the custody schedule, shared expenses, handoff notes and photos in one calm place instead of a tense text thread.",
     highlights: [
@@ -196,22 +212,6 @@ export const featuredProjects: FeaturedProject[] = [
     links: { live: "https://www.australiansuperyachts.com.au/" },
   },
   {
-    title: "888casino",
-    year: "2023–25",
-    role: "Webmaster / Web Developer (AEM Sites)",
-    company: "WHG Philippines",
-    description:
-      "Helped migrate 888's flagship websites, including 888casino, from a legacy CMS to Adobe Experience Manager Sites, building the reusable components and templates the new sites run on.",
-    highlights: [
-      "Components, editable templates, Sling Models and ClientLibs",
-      "Improved homepage LCP and page load times",
-      "React.js promotional page for higher engagement",
-    ],
-    stack: ["AEM Sites", "Sling Models", "ClientLibs", "React.js", "Jira"],
-    images: ["/projects/888-home.jpg", "/projects/888-jackpot.jpg", "/projects/888-live.jpg"],
-    links: { live: "https://www.888casino.com/" },
-  },
-  {
     title: "Health App & Admin Dashboard",
     year: "2023",
     role: "Web and Mobile App Developer",
@@ -224,6 +224,10 @@ export const featuredProjects: FeaturedProject[] = [
     links: {},
   },
 ];
+
+// Employer work first (WHG leads), then personal projects in a carousel of their own.
+export const workProjects = featuredProjects.filter((p) => p.company !== PERSONAL);
+export const personalProjects = featuredProjects.filter((p) => p.company === PERSONAL);
 
 export const skills = [
   {
