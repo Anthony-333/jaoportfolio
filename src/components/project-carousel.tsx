@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Code2 } from "lucide-react";
-import { companies, featuredProjects } from "@/lib/data";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Code2, Smartphone } from "lucide-react";
+import { companies, featuredProjects, FOUNDED } from "@/lib/data";
 import { ProjectGallery } from "./project-gallery";
 
 const ALL = "All";
-const filters = [ALL, ...companies.map((c) => c.name)];
+const filters = [ALL, FOUNDED, ...companies.map((c) => c.name)];
 // How long one wheel step owns the gesture, so a single notch/flick moves exactly one card.
 const WHEEL_LOCK_MS = 550;
 
@@ -147,24 +147,42 @@ export function ProjectCarousel({ cardClass }: { cardClass: string }) {
               </div>
 
               <div className="flex flex-col justify-between gap-8">
-                <div>
-                  <h4 className="text-sm text-muted">Built with</h4>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {p.stack.map((t) => (
-                      <li key={t} className="rounded-full border border-line px-3 py-1 text-xs">
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                {p.stack.length > 0 ? (
+                  <div>
+                    <h4 className="text-sm text-muted">Built with</h4>
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {p.stack.map((t) => (
+                        <li key={t} className="rounded-full border border-line px-3 py-1 text-xs">
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : (
+                  <div />
+                )}
 
                 <div className="flex flex-wrap gap-2">
+                  {p.links.appStore && (
+                    <a
+                      href={p.links.appStore}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-neutral-900 transition hover:bg-fg hover:text-bg"
+                    >
+                      <Smartphone className="size-4" /> App Store
+                    </a>
+                  )}
                   {p.links.live && (
                     <a
                       href={p.links.live}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-neutral-900 transition hover:bg-fg hover:text-bg"
+                      className={
+                        p.links.appStore
+                          ? "inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm transition hover:border-fg"
+                          : "inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-neutral-900 transition hover:bg-fg hover:text-bg"
+                      }
                     >
                       Live site <ArrowUpRight className="size-4" />
                     </a>

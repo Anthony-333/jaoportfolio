@@ -128,22 +128,57 @@ export const projects = [
   { title: "3D Train Animation", tag: "Vactrans", hue: "from-neutral-600 to-black" },
 ];
 
+// Projects I started myself rather than built for an employer — shown as their own filter.
+export const FOUNDED = "Founded Projects";
+
 type FeaturedProject = {
   title: string;
   year: string;
   role: string;
-  // Must match a name in `companies` — used by the project filter.
-  company: (typeof companies)[number]["name"];
+  // Must match a name in `companies` (or FOUNDED) — used by the project filter.
+  company: (typeof companies)[number]["name"] | typeof FOUNDED;
   description: string;
   highlights: string[];
   stack: string[];
   images: string[];
-  links: { live?: string; code?: string };
+  links: { live?: string; appStore?: string; code?: string };
 };
 
 // Featured projects — descriptions come from the résumé. Add `links` and swap the placeholder images.
 // Drop preview images in /public/projects and list them under `images` (first one is the cover).
 export const featuredProjects: FeaturedProject[] = [
+  {
+    title: "Payspace POS",
+    year: "2026",
+    role: "Founder & Developer",
+    company: FOUNDED,
+    description:
+      "A browser-based point of sale for coffee shops, bakeries, milk tea stands and sari-sari stores in the Philippines. Recipe costing shows the real profit on every item, not just the sales total.",
+    highlights: [
+      "Recipe costing to the gram, with margin and low-stock alerts",
+      "Cash, GCash, Maya and card sales with VAT and printed or digital receipts",
+      "Live profit dashboard, stock ledger and signed loyalty stamp cards",
+    ],
+    stack: ["Next.js", "Convex", "Vercel"],
+    images: ["/projects/payspace-hero.jpg", "/projects/payspace-recipes.jpg", "/projects/payspace-dashboard.jpg", "/projects/payspace-counter.jpg"],
+    links: { live: "https://www.payspace.shop" },
+  },
+  {
+    title: "Pengu",
+    year: "2026",
+    role: "Founder & Developer",
+    company: FOUNDED,
+    description:
+      "A co-parenting app for iOS, built with React Native and Expo. Each child gets a shared \"nest\" where separated parents keep the custody schedule, shared expenses, handoff notes and photos in one calm place instead of a tense text thread.",
+    highlights: [
+      "Custody calendar both parents must accept, with confirmed handoffs",
+      "Expense ledger with configurable splits and a settle-and-approve flow",
+      "Shared photo wall, chat, home screen widgets and a handoff Live Activity",
+    ],
+    stack: ["React Native", "Expo", "Convex", "Better Auth", "RevenueCat", "Cloudflare R2"],
+    images: ["/projects/pengu-hero.jpg", "/projects/pengu-screens-1.jpg", "/projects/pengu-screens-2.jpg", "/projects/pengu-nest.jpg"],
+    links: { appStore: "https://apps.apple.com/ph/app/pengu-co-parenting-custody/id6821282467", live: "https://pengu.family" },
+  },
   {
     title: "Australian Superyachts",
     year: "2026",
